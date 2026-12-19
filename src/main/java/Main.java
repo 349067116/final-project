@@ -1,19 +1,50 @@
-import zero.ui.Label;
 import zero.App;
+import zero.ui.Label;
+import zero.ui.Button;
+import zero.ui.Column;
 
 public class Main extends App {
-    @Override public void settings() { padding(20); }
+    
+    private int score = 0;
+
+    @Override
+    public void settings() {
+        size(800, 500);
+        padding(20);
+        title("The Great Breakfast Escape");
+    }
+
+    //title screen
 
     public void setup() {
-        var greeting = new Label("Hello, world!");
-        show(greeting);
+        showTitleScreen();
     }
-    public static void main(String[] args) { launch(args); }
+
+    private void showTitleScreen() {
+        Label title = new Label("BREAKFAST ESCAPE");
+        Label instructions = new Label("You're a piece of toast trying to escape the kitchen!");
+        Label controls = new Label("Move: A/D or Arrow Keys | Jump: W or Arrow Up");
+        Button startButton = new Button("Start Game");
+        startButton.onClick(() -> startGame());
+
+        Column menu = new Column(20, title, instructions, controls, startButton);
+        show(menu);
+
+        private void startGame() {
+            score = 0;
+            
+            Label gameTitle = new Label("The Kitchen.");
+            Label player = new Label("Your character: TOAST");
+            Label scoreLabel = new Label("Score: " + score);
+            Label message = new Label("Your adventure is about to begin! Good luck!");
+
+            Button backButton = new Button("Back to Title Screen");
+            backButton.onClick(() -> showTitleScreen());
+
+            Column gameScreen = new Column(20, gameTitle, player, scoreLabel, message, backButton);
+            show(gameScreen);
+        }
+        public static void main(String[] args) {
+            launch(args);
+    }
 }
-/*plans: make UI for the game, add a button to start the game, and display the score. 
-
-
-
-e
-
-*/
