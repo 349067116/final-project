@@ -29,22 +29,23 @@ public class Main extends App {
 
         Column menu = new Column(20, title, instructions, controls, startButton);
         show(menu);
+    }
 
-        private void startGame() {
-            score = 0;
-            
-            Label gameTitle = new Label("The Kitchen.");
-            Label player = new Label("Your character: TOAST");
-            Label scoreLabel = new Label("Score: " + score);
-            Label message = new Label("Your adventure is about to begin! Good luck!");
+    private void startGame() {
+        score = 0;
+        
+        Label gameTitle = new Label("The Kitchen.");
+        Label player = new Label("Your character: TOAST");
+        Label scoreLabel = new Label("Score: " + score);
+        Label message = new Label("Your adventure is about to begin! Good luck!");
 
-            Button backButton = new Button("Back to Title Screen");
-            backButton.onClick(() -> showTitleScreen());
+        Button backButton = new Button("Back to Title Screen");
+        backButton.onClick(() -> showTitleScreen());
 
-            Column gameScreen = new Column(20, gameTitle, player, scoreLabel, message, backButton);
-            show(gameScreen);
-        }
-        public static void main(String[] args) {
-            launch(args);
+        Column gameScreen = new Column(20, gameTitle, player, scoreLabel, message, backButton);
+        show(gameScreen);
+    }
+    public static void main(String[] args) {
+        launch(args);
     }
 }
