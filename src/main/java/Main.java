@@ -6,6 +6,7 @@ import zero.ui.Column;
 public class Main extends App {
     
     private int score = 0;
+    private Player player;
 
     @Override
     public void settings() {
@@ -33,6 +34,7 @@ public class Main extends App {
 
     private void startGame() {
         score = 0;
+        player = new Player(35, 408);
         
         Label gameTitle = new Label("The Kitchen.");
         Label player = new Label("Your character: TOAST");
